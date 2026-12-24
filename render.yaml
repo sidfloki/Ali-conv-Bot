@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: ali-telegram-tts-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 1 --threads 4 --bind 0.0.0.0:$PORT bot:app
+    healthCheckPath: /health
+    envVars:
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: BOT_USERNAME
+        value: Ali_conv_txt_to_voix_bot
+      - key: TELEGRAM_BOT_TOKEN
+        value: 9126953903:AAFBr23nSB4NQqvL9hUNoVglrBm9oYCKr94
+      - key: ELEVENLABS_API_KEY
+        value: sk_023644be18e2bec1ddf1f749ef5b6ba4f9257f574f9d04a2
+      - key: REQUIRED_CHANNEL
+        value: "@txttospeechali"
+      - key: REQUIRED_CHANNEL_URL
+        value: https://t.me/txttospeechali
+      - key: FORCED_SUB_ENABLED
+        value: "true"
+      - key: ADMIN_IDS
+        value: replace_with_your_telegram_id
+      - key: ADMIN_WEB_USER
+        value: admin
+      - key: ADMIN_WEB_PASSWORD
+        generateValue: true
+      - key: ADMIN_WEB_TOKEN
+        generateValue: true
+      - key: DEFAULT_MODEL_ID
+        value: eleven_multilingual_v2
+      - key: MAX_TEXT_LENGTH
+        value: "10000"
+      - key: TTS_CHUNK_SIZE
+        value: "2500"
